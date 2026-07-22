@@ -1,0 +1,18 @@
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/api/v1/*"
+  to = "https://api.synapse-backend.example.com/api/v1/:splat"
+  status = 200
+  force = true
+
+# SPA fallback: react-router client-side routes (e.g. /vault) aren't real
+# files, so direct navigation/refresh needs to fall through to index.html.
+# Must stay last -- redirects are evaluated in order, first match wins.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

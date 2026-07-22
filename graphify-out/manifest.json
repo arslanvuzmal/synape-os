@@ -1,0 +1,167 @@
+{
+  "backend/app/crud.py": {
+    "mtime": 1784661850.7145827,
+    "ast_hash": "878d6df52569717762f05790637c8254",
+    "semantic_hash": ""
+  },
+  "backend/app/graph.py": {
+    "mtime": 1784708951.9445765,
+    "ast_hash": "fc723d6a7d2815c532d9eab55cb7cc6d",
+    "semantic_hash": ""
+  },
+  "backend/app/main.py": {
+    "mtime": 1784661879.65873,
+    "ast_hash": "3f536952a853469b1da4bd6bc56b9d7f",
+    "semantic_hash": ""
+  },
+  "backend/app/models.py": {
+    "mtime": 1784657378.9621413,
+    "ast_hash": "79bd70f5f06db0cb051bd5f293ba7988",
+    "semantic_hash": "79bd70f5f06db0cb051bd5f293ba7988"
+  },
+  "backend/app/worker.py": {
+    "mtime": 1784662886.503263,
+    "ast_hash": "da527201536800fac55bc8c2e357a971",
+    "semantic_hash": ""
+  },
+  "backend/tests/conftest.py": {
+    "mtime": 1784657390.5872567,
+    "ast_hash": "43f40aa67732b2163af79ef95aae74b4",
+    "semantic_hash": "43f40aa67732b2163af79ef95aae74b4"
+  },
+  "backend/tests/k6_loadtest.js": {
+    "mtime": 1784658427.020918,
+    "ast_hash": "8aab6b9cd0f2e0b1f05e116106a173f6",
+    "semantic_hash": "8aab6b9cd0f2e0b1f05e116106a173f6"
+  },
+  "backend/tests/locustfile.py": {
+    "mtime": 1784657391.7301066,
+    "ast_hash": "c1653dfa19542b0cb0204f7cc3a73baf",
+    "semantic_hash": "c1653dfa19542b0cb0204f7cc3a73baf"
+  },
+  "frontend/package.json": {
+    "mtime": 1784663815.7838707,
+    "ast_hash": "18c7339e446bd05a8924b42951a443b7",
+    "semantic_hash": ""
+  },
+  "frontend/src/App.tsx": {
+    "mtime": 1784709252.6888137,
+    "ast_hash": "41b60529a632ccfd0b902b9843c005b2",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/OrchestrationPanel.tsx": {
+    "mtime": 1784658052.7119987,
+    "ast_hash": "bc6f299fc0b77a5c192fb84644f68021",
+    "semantic_hash": "bc6f299fc0b77a5c192fb84644f68021"
+  },
+  "frontend/src/components/VirtualizedDataTable.tsx": {
+    "mtime": 1784661923.800622,
+    "ast_hash": "15dade81e6e3eac2e5af3638a25e3469",
+    "semantic_hash": ""
+  },
+  "frontend/src/hooks/useOrchestrationStream.ts": {
+    "mtime": 1784661912.7881615,
+    "ast_hash": "4140d486ba27f03183204e3d4d569ef8",
+    "semantic_hash": ""
+  },
+  "frontend/src/main.jsx": {
+    "mtime": 1784663752.1949005,
+    "ast_hash": "3b1ed7142776c48d7463fbbbf8d73466",
+    "semantic_hash": ""
+  },
+  "frontend/tailwind.config.js": {
+    "mtime": 1784658005.0367987,
+    "ast_hash": "3ae09fdcc5d600e05018596312d85043",
+    "semantic_hash": "3ae09fdcc5d600e05018596312d85043"
+  },
+  "frontend/vite.config.js": {
+    "mtime": 1784659315.427308,
+    "ast_hash": "3243e09758ada07a45612af5b765ec78",
+    "semantic_hash": "3243e09758ada07a45612af5b765ec78"
+  },
+  "vercel.json": {
+    "mtime": 1784661250.0839458,
+    "ast_hash": "e2bb78dbd0aa153f45c22d6f0bb7773d",
+    "semantic_hash": ""
+  },
+  "backend/app/database.py": {
+    "mtime": 1784661845.0601096,
+    "ast_hash": "7bc7afcc316a8dfd574a8d964ca59a17",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1784662654.835164,
+    "ast_hash": "845d71eed4e2e09dc7945bd09a94cc81",
+    "semantic_hash": ""
+  },
+  ".github/workflows/deploy.yml": {
+    "mtime": 1784705574.9264114,
+    "ast_hash": "718c6d789579fafe88bd40df2c3972f2",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1784575309.0183632,
+    "ast_hash": "31b839a6d70e439ff9f6d0334e13f5db",
+    "semantic_hash": ""
+  },
+  "backend/requirements.txt": {
+    "mtime": 1784708901.1997693,
+    "ast_hash": "413cad83a846770d682335bdbdd0a012",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1784708984.994787,
+    "ast_hash": "f4e82d5976319e7b224ba8c849b4f5a0",
+    "semantic_hash": ""
+  },
+  "docs/assets_prompts.md": {
+    "mtime": 1784465731.7906616,
+    "ast_hash": "c04a6c2db982eac2ee4ec19266fb7f28",
+    "semantic_hash": ""
+  },
+  "frontend/index.html": {
+    "mtime": 1784466920.717143,
+    "ast_hash": "64d62453485beea7f1ac5ef578300bfa",
+    "semantic_hash": ""
+  },
+  "docs/architecture.jpg": {
+    "mtime": 1784467865.335659,
+    "ast_hash": "5c028023084453658acf935376bf02df",
+    "semantic_hash": ""
+  },
+  "docs/synapse-hero.png": {
+    "mtime": 1784466751.0715342,
+    "ast_hash": "fb2e2f140e8f9d49f14ea115075472a6",
+    "semantic_hash": ""
+  },
+  "frontend/postcss.config.js": {
+    "mtime": 1784663818.452958,
+    "ast_hash": "ef3ba2a81ba19f8ea5ddf625521e96f0",
+    "semantic_hash": ""
+  },
+  "backend/app/llm.py": {
+    "mtime": 1784708906.3733962,
+    "ast_hash": "cb0521b67e8fe1f9dcb881e8b3e01834",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ExecuteJobModal.tsx": {
+    "mtime": 1784709234.0931115,
+    "ast_hash": "b3255f1af3630068066f6c61656910fb",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/Sidebar.tsx": {
+    "mtime": 1784709175.0028849,
+    "ast_hash": "07c5bdd925e458e10920a02a5346dce5",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/StatsBar.tsx": {
+    "mtime": 1784709219.0326283,
+    "ast_hash": "7f199759f19790c9626575a3a1db34c9",
+    "semantic_hash": ""
+  },
+  "frontend/src/hooks/useApiHealth.ts": {
+    "mtime": 1784709182.4544492,
+    "ast_hash": "da4398095fc5ea9fad264c5a12a9b94c",
+    "semantic_hash": ""
+  }
+}

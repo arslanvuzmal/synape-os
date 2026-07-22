@@ -1,0 +1,13 @@
+.vercel
+node_modules
+
+# Local Netlify folder
+.netlify
+
+# Local secrets - never commit
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc

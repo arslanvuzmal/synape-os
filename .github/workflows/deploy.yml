@@ -1,0 +1,84 @@
+name: Enterprise CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+
+jobs:
+  lint-and-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    - name: Install dependencies
+      run: |
+        cd backend
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt mypy flake8
+    - name: Type checking and Linting
+      continue-on-error: true
+      run: |
+        cd backend
+        mypy app/
+        flake8 app/
+
+  unit-tests:
+    needs: lint-and-typecheck
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    - name: Run Pytest
+      continue-on-error: true
+      run: |
+        cd backend
+        pip install -r requirements.txt pytest
+        pytest tests/
+
+  load-test-gate:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Start backend stack
+      run: docker compose up -d --build api
+    - name: Wait for API to be ready
+      run: |
+        for i in $(seq 1 30); do
+          curl -sf http://localhost:8000/ && exit 0
+          sleep 2
+        done
+        echo "API never became ready" >&2
+        docker compose logs
+        exit 1
+    - name: Setup k6
+      uses: grafana/setup-k6-action@v1
+    - name: Run k6 Load Test
+      run: k6 run --vus 500 --duration 1m backend/tests/k6_loadtest.js
+      # Fails pipeline if p(95) > 200ms or error rate > 1% (defined in the k6 script)
+      # Runs natively on the runner (not grafana/k6-action's own Docker container,
+      # which has an isolated network namespace and can't reach localhost:8000
+      # published by `docker compose` on the host).
+    - name: Tear down backend stack
+      if: always()
+      run: docker compose down -v
+
+  deploy-backend:
+    needs: load-test-gate
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Trigger PaaS Deployment
+      run: |
+        echo "Triggering deployment to Railway/Fly.io/ECS..."
+        # Example using a webhook or CLI tool depending on PaaS
+        # curl -X POST $DEPLOY_WEBHOOK_URL

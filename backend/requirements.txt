@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+langchain
+langgraph
+pydantic
+redis
+celery
+sqlalchemy
+asyncpg
+openai
