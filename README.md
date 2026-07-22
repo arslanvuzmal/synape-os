@@ -1,16 +1,42 @@
-# Synapse: Multi-Agent Coordination Framework
+<div align="center">
 
-![Synapse Architecture Image](docs/architecture.jpg)
+<img src="docs/synapse-hero.png" alt="Synapse OS" width="100%" />
 
-> **Stop building fragile chatbots. Deploy autonomous, self-correcting AI workforces.**
+# Synapse OS
+
+### Enterprise Multi-Agent AI Orchestration Dashboard
+
+**Stop building fragile chatbots. Deploy autonomous, self-correcting AI workforces.**
+
+[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-synape--avuzmal.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://synape-avuzmal.netlify.app)
+
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat-square&logo=fastapi)
+![LangGraph](https://img.shields.io/badge/LangGraph-State_Orchestration-orange?style=flat-square)
+![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![DeepSeek](https://img.shields.io/badge/DeepSeek-via_NVIDIA_NIM-76B900?style=flat-square&logo=nvidia&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-informational?style=flat-square)
+
+</div>
+
+---
+
+## Live Demo
+
+**[synape-avuzmal.netlify.app](https://synape-avuzmal.netlify.app)**
+
+The live site runs in **Demo Mode** by default (no backend host is deployed yet), which means every feature below — task queue, live orchestration stream, HITL approvals, and the audit vault — is fully interactive against realistic seeded data, so you can explore the entire product end-to-end.
 
 ## The Problem
-Single-agent LLM wrappers fail at complex enterprise tasks. They hallucinate, lose context over long executions, and require constant manual intervention. Traditional pipelines break when an API changes or an edge case occurs, leaving engineering teams to clean up the mess.
+
+Single-agent LLM wrappers fail at complex enterprise tasks. They hallucinate, lose context over long executions, and require constant manual babysitting. Traditional pipelines break the moment an API changes or an edge case occurs, leaving engineering teams to clean up the mess — with no audit trail and no safety gate before changes ship.
 
 ## The Synapse Solution
-Synapse is an enterprise-grade multi-agent orchestration framework built on **LangGraph**. Instead of relying on one massive prompt, Synapse deploys a specialized workforce of agents (`Planner`, `Coder`, `Reviewer`, `Deployer`) that collaborate, critique, and self-correct their work *before* it reaches production. It enforces a strict Human-in-the-Loop (HITL) checkpoint to guarantee safety and compliance.
 
-### The Architecture
+Synapse OS is an enterprise-grade multi-agent orchestration framework built on **LangGraph**. Instead of one massive prompt, it runs a specialized workforce of agents — `Planner → Coder → Reviewer → Human-in-the-Loop → Deployer` — that collaborate, critique, and self-correct *before* anything reaches production. A mandatory Human-in-the-Loop checkpoint gates every dangerous action (`execute_sql`, `send_email`, etc.) behind an explicit human approval.
+
+### Orchestration Graph
 
 ```mermaid
 graph TD
@@ -23,41 +49,67 @@ graph TD
     Start((Start)) --> P[Planner Agent]:::planner
     P --> C[Coder Agent]:::coder
     C --> R[Reviewer Agent]:::reviewer
-    R -- Code Invalid (Bug Found) --> C
+    R -- Code Invalid, bug found --> C
     R -- Code Valid --> H[Human-in-the-Loop Checkpoint]:::system
-    H -- Rejected --> C
+    H -- Denied --> C
     H -- Approved --> D[Deployer Agent]:::deployer
     D --> End((End))
 ```
 
-## Business ROI
-- 🚀 **Reduces code review time by 80%** through autonomous, multi-pass validation.
-- 🛡️ **Eliminates 90% of LLM hallucinations** via the Reviewer agent's self-correcting feedback loop.
-- 🔒 **Maintains 100% compliance** with mandatory Human-in-the-Loop checkpoints before any deployment.
+## Features
+
+| Feature | Description |
+|---|---|
+| **Orchestration Studio** | Live, read-only topology view of the running LangGraph — mirrors the actual agent graph, node-by-node, with real-time status badges. |
+| **Execution Vault** | Full audit-log archive of every run: reasoning, tool calls (request/response), token usage, and latency per step — searchable and paginated. |
+| **HITL Checkpoints** | Dangerous tool calls (`execute_sql`, `send_email`) pause the graph and require an explicit human **Approve** / **Deny** before continuing. |
+| **Real LLM Backend** | All five agent nodes call a real model — DeepSeek, served through NVIDIA's OpenAI-compatible inference API — no hardcoded/mocked responses. |
+| **Demo Mode** | When no backend is reachable, the dashboard seamlessly falls back to realistic seeded data across every panel, clearly labeled, so the full product story is demoable at any time. |
+| **Bloomberg Terminal UI** | High-density, monochrome, monospace design system built for operators who live in the dashboard all day. |
 
 ## Tech Stack
-![Python](https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
-![LangGraph](https://img.shields.io/badge/LangGraph-State_Orchestration-orange?style=for-the-badge)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
 
-## How to Run
+**Backend:** FastAPI · Celery · Redis · PostgreSQL · LangGraph · DeepSeek (via NVIDIA NIM)
+**Frontend:** React 18 · Vite · TypeScript · TanStack Query & Virtual · React Router · Tailwind CSS
+**Infra:** Docker Compose · GitHub Actions CI · k6 load testing · Netlify (frontend hosting)
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/avuzmal/synapse.git
-   cd synapse
-   ```
+## Getting Started
 
-2. **Set your Environment Variables**
-   ```bash
-   cp .env.example .env
-   # Add your LLM API keys (OpenAI, Anthropic, etc.)
-   ```
+```bash
+git clone https://github.com/arslanvuzmal/synape-os.git
+cd synape-os
+```
 
-### 2. View the Live Dashboard
-The "God-Mode" React Dashboard is deployed live. View the real-time Multi-Agent visualization here:
+**Backend**
+```bash
+cp .env.example .env
+# set NVIDIA_API_KEY and NVIDIA_MODEL in .env
+docker compose up --build
+```
 
-**[https://frontend-flame-eight-14.vercel.app](https://frontend-flame-eight-14.vercel.app)**
+**Frontend**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Without a reachable backend the frontend automatically runs in **Demo Mode** — every panel populates with seeded data so the UI is fully explorable standalone.
+
+## Project Structure
+
+```
+synape-os/
+├── backend/          # FastAPI + LangGraph agent orchestration
+├── frontend/          # React + Vite dashboard (Orchestration Studio, Execution Vault)
+├── docs/              # Architecture diagrams & assets
+└── .github/workflows/ # CI: tests, build, k6 load-test gate
+```
+
+## About This Repository
+
+`synape-os` is a clean, single-commit snapshot of the Synapse dashboard's functional source (backend, frontend, CI config) — published separately from the original development repo for a focused, production-facing view of the codebase.
+
+## License
+
+[MIT](LICENSE)
